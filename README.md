@@ -33,6 +33,11 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | Pad Sequences | Pad or truncate variable-length token ID sequences in NumPy with configurable maximum length and padding values. | https://www.tensortonic.com/problems/pad-sequences |
 | Implement Sigmoid in NumPy | Implement a vectorized sigmoid activation in NumPy for scalars, lists, vectors, and matrices, including large positive and negative inputs. | https://www.tensortonic.com/problems/sigmoid-numpy |
 | Warmup + Linear Decay LR Schedule | Compute a learning-rate schedule with linear warmup followed by linear decay across training steps. | https://www.tensortonic.com/problems/warmup-decay-lr |
+| Score Users Against Items |  | https://www.tensortonic.com/projects/two-tower-recommender/twotower-dot-scores |
+| Train With In-Batch Negatives |  | https://www.tensortonic.com/projects/two-tower-recommender/twotower-in-batch-loss |
+| Correct In-Batch Sampling Bias With log q |  | https://www.tensortonic.com/projects/two-tower-recommender/twotower-logq-loss |
+| Measure Recall@K, Tail Recall and Coverage |  | https://www.tensortonic.com/projects/two-tower-recommender/twotower-retrieval-metrics |
+| Retrieve the Top K Unseen Items |  | https://www.tensortonic.com/projects/two-tower-recommender/twotower-top-k-unseen |
 
 View my verified ML profile: [TensorTonic profile](https://www.tensortonic.com/profile/flocuconasu10)
 <!-- tensortonic:end -->
