@@ -15,15 +15,15 @@ def causal_gqa(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor) -> torch.Tenso
     # so K/V get broadcast across it and never get copied.
     attention_scores = torch.einsum("bhgsd,bhtd->bhgst", grouped_q, k) / math.sqrt(d)
 
-    mask = causal_mask(seq_len)
-    attention_scores = attention_scores.masked_fill_(mask == 0, float("-inf"))
+    mask = causal_mask(seq_len).to(q.device)
+    attention_scores = attention_scores.masked_fill_(mask, float("-inf"))
     probs = torch.softmax(attention_scores, dim=-1)
     out = torch.einsum("bhgst,bhtd->bhgsd", probs, v)
     return out.reshape(batch, query_heads, seq_len, d)
 
 
 def causal_mask(size: int) -> torch.Tensor:
-    mask = torch.triu(torch.ones(1, size, size), diagonal=1).type(torch.int)
-    return mask == 0
+    return torch.triu(torch.ones(1, size, size), diagonal=1).type(torch.bool)
+    # return mask == 0
     
     
